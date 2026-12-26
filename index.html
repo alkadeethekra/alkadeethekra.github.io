@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thekra Alkadee</title>
+<meta name="claude:search" content="Portfolio website for Thekra Alkadee, a computer engineering student at Northwestern who builds machine learning systems and software. Burgundy, olive, chocolate and ivory satin. Opens on an Arabic verse scanned syllable by syllable, then covers work at Zebra Technologies, the LOAM soil sensor research, the Diwan meter checker, other projects, skills and contact. A personal site or online resume.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--burgundy:#4a0a18;--deep:#26040c;--olive:#3d4611;--lime:#c9d06a;--choc:#2e1c15;--ivory:#efe8da;--paper:#f8f4ea;--ink:#24140f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,56px)}h3{font-size:26px;line-height:1.15}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
+section,footer,header{padding:clamp(56px,8vw,112px) max(5vw,20px)}
+.in{max-width:1200px;margin:auto}
+.dark{color:var(--ivory)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,88px)}
+.facts{display:grid;gap:26px}.facts h3{margin-bottom:6px}
+.stack{font-size:15px;margin-top:8px;opacity:.85}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding-block:24px clamp(36px,5vw,64px);background:linear-gradient(90deg,#26040ce0,#26040c70 60%,#26040c40),linear-gradient(0deg,#26040cf2 8%,#26040c00 75%),url(satin-burgundy.jpg) center/cover var(--burgundy)}
+nav{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:500}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+h1{font-size:clamp(52px,10vw,132px);line-height:.95;margin:clamp(40px,8vw,104px) 0 22px;letter-spacing:-.02em}
+.lead{font-size:clamp(18px,2vw,22px);line-height:1.45;max-width:44ch}
+.verse{margin-top:clamp(40px,6vw,80px)}
+.line{font:400 clamp(32px,6.2vw,76px)/1.7 Amiri,"Traditional Arabic",serif;text-align:right;margin:0;max-width:none}
+.line b{color:var(--lime);font-weight:400}
+.feet{margin-top:.7em;display:flex;gap:clamp(12px,2vw,28px)}
+.foot{flex:var(--n) 1 0;display:flex;gap:5px}
+.syl{flex:var(--w) 1 0;border-top:9px solid var(--ivory);padding-top:6px;font-size:15px;text-align:center;direction:ltr}
+.syl.s{border-color:#efe8da70}
+.syl.hit{border-color:var(--lime);color:var(--lime)}
+.syl.gone{border-top-style:dashed;border-color:#ff9d8f;color:#ff9d8f}
+.try{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:26px}
+.try button{font:500 16px Figtree,sans-serif;min-height:44px;padding:8px 18px;color:var(--ivory);background:#26040c99;border:1px solid #efe8da80;border-radius:2px;cursor:pointer}
+.try button[aria-pressed=true]{background:var(--ivory);color:var(--burgundy)}
+#verdict{font-weight:600;flex:1 1 260px}
+.note{font-size:15px;line-height:1.55;margin-top:18px;opacity:.88;max-width:78ch}
+@media(max-width:640px){.feet{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+</style>
+<header class="dark"><div class="in">
+<nav aria-label="Sections"><a href="#zebra">Zebra</a><a href="#loam">LOAM</a><a href="#diwan">Diwan</a><a href="#more">More work</a><a href="#contact">Contact</a></nav>
+<h1>Thekra Alkadee</h1>
+<p class="lead">I build machine learning systems, and the checks that show when they’re wrong. Computer engineering at Northwestern, graduating June 2027 and looking for ML and software engineering roles.</p>
+<div class="verse">
+<p class="line" id="line" lang="ar" dir="rtl">قِفا نَبكِ مِن <b>ذِكرى</b> حَبيبٍ ومَنزِلِ</p>
+<div class="feet" id="feet" dir="rtl"></div>
+<div class="try"><span>Change a word: the memory of</span><button id="w0" aria-pressed="true">a beloved</button><button id="w1" aria-pressed="false">a friend</button><button id="w2" aria-pressed="false">a house</button><span id="verdict" role="status"></span></div>
+<p class="note">“Halt, and let us weep for the memory of a beloved and a home.” Imru’ al-Qays, 6th century. The highlighted word is my name. Long bars are heavy syllables, short bars are light ones, and a line has to fit one of its meter’s allowed patterns. My project Diwan checks this automatically; these three lines were scanned ahead of time for this page.</p>
+</div>
+</div></header>
+
+<style>
+#zebra{background:var(--olive)}
+.time{margin:clamp(32px,4vw,56px) 0}
+.time div{display:flex;align-items:center;gap:14px;margin-top:10px}
+.time i{display:block;height:58px;background:var(--ivory);flex:0 0 auto}
+.time .a i{width:72%}.time .b i{width:2%;background:var(--lime)}
+.time strong{font:500 clamp(22px,3vw,36px)/1.1 "Bodoni Moda",serif}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.three p{margin-top:8px}
+@media(max-width:800px){.three{grid-template-columns:minmax(0,1fr)}.time .a i{width:58%}}
+</style>
+<section id="zebra" class="dark"><div class="in">
+<h2>Purchase order answers in seconds, not minutes</h2>
+<p style="margin-top:18px">Zebra Technologies, Digital Enablement Intern on EDI Operations, June to September 2026. EDI is how companies trade purchase orders and invoices electronically. Answering one question meant digging through those files by hand.</p>
+<div class="time" role="img" aria-label="Time to answer a purchase order question: about 18 minutes by hand, under 30 seconds with the agent">
+<div class="a"><i></i><strong>~18 min by hand</strong></div>
+<div class="b"><i></i><strong>under 30 sec with the agent</strong></div></div>
+<div class="three">
+<div><h3>Purchase order agent</h3><p>A retrieval pipeline that parses raw order files into structured, queryable data and answers questions about them. It runs on a local model, so order data stays in-house.</p><p class="stack">Python, Ollama, RAG, FastAPI</p></div>
+<div><h3>One home for the team’s AI tools</h3><p>I architected the platform that brought more than four separate tools behind a single interface, with sign-in and role-based access for employees.</p><p class="stack">Next.js, TypeScript, FastAPI, PostgreSQL, SQLAlchemy</p></div>
+<div><h3>Missed-deadline risk model</h3><p>A classifier trained on historical EDI transactions that flags which ones are likely to breach their service agreement, so someone can step in earlier.</p><p class="stack">XGBoost, pandas</p></div>
+</div>
+<p class="note">These were working prototypes. Access approvals kept the agents out of production, so I finished by working out the deployment path to Google Cloud with Vertex AI.</p>
+</div></section>
+
+<style>
+#loam{background:var(--ivory);padding-bottom:0}
+#field{display:block;width:100%;height:auto;margin-top:clamp(24px,4vw,48px)}
+#loam .out{margin-inline:calc(-1*max(5vw,20px));overflow:hidden}
+#field text{font:500 17px Figtree,sans-serif}
+#soil{background:var(--choc);padding-top:36px;margin-top:-2px;position:relative}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0 0 clamp(36px,5vw,64px)}
+.nums b{display:block;font:500 clamp(36px,5vw,60px)/1 "Bodoni Moda",serif;color:var(--lime);margin-bottom:6px}
+@media(max-width:800px){.nums{grid-template-columns:1fr 1fr}#field{width:170%;margin-left:-42%}#field text{font-size:29px}}
+</style>
+<section id="loam"><div class="in">
+<div class="two"><h2>Soil sensors for fields with no power and no signal</h2>
+<div><p>LOAM, Embodied Systems Lab at Northwestern, August 2025 to present. Battery-free sensors sit buried in the field and store their readings. When a farmer drives past on a routine stop, a radio on the vehicle collects them.</p>
+<p style="margin-top:14px"><strong>I’m a co-author on the paper</strong>, “LOAM: Low-Cost Low-Power Off-Grid Farmer Activity-Based Soil Moisture Sensing Platform”, accepted to Proc. ACM IMWUT.</p></div></div>
+</div>
+<div class="out"><svg id="field" viewBox="0 0 1400 430" role="img" aria-label="Cross-section of a field: a farm vehicle on the surface picks up readings by radio from a sensor node whose two metal electrodes are buried in the soil">
+<path d="M0 196Q300 150 640 184T1400 160V430H0Z" fill="#8c9440"/>
+<path d="M0 226Q360 196 760 222T1400 206V430H0Z" fill="#5d681f"/>
+<path d="M0 262Q400 246 800 260T1400 252V430H0Z" fill="#2e1c15"/>
+<path d="M0 262Q400 246 800 260T1400 252V282Q1000 284 800 288T0 292Z" fill="#573527"/>
+<g id="crop" stroke="#c9d06a" stroke-width="4" fill="none" stroke-linecap="round"></g>
+<g fill="none" stroke="#6b1023" stroke-width="4" stroke-linecap="round"><path d="M706 196a46 46 0 0 1 0 -56"/><path d="M684 212a78 78 0 0 1 0 -88"/><path d="M662 228a110 110 0 0 1 0 -120"/></g>
+<g>
+<path d="M764 206V120h12l22-42h92l20 42h100q24 0 28 28l6 58z" fill="#6b1023"/>
+<path d="M764 172h280l4 34H764z" fill="#4a0a18"/>
+<path d="M806 118l16-30h26v30zM858 88h26l14 30h-40z" fill="#efe8da"/>
+<path d="M752 90V44M744 44h16" stroke="#2e1c15" stroke-width="6"/><path d="M746 88h22v36h-22z" fill="#2e1c15"/>
+<g fill="#24140f"><circle cx="822" cy="218" r="40"/><circle cx="992" cy="216" r="40"/></g><g fill="#a89b86"><circle cx="822" cy="218" r="17"/><circle cx="992" cy="216" r="17"/></g>
+</g>
+<g><path d="M560 262V214" stroke="#2e1c15" stroke-width="6"/><path d="M526 214l68-14v8l-68 14z" fill="#26040c"/><path d="M526 280h68v46h-68z" fill="#efe8da"/><path d="M526 280h68v10h-68z" fill="#fff"/>
+<path d="M538 326h12v66h-12z" fill="#b9c0c4"/><path d="M570 326h12v66h-12z" fill="#c9a04e"/></g>
+<g fill="#24140f"><text x="752" y="30" text-anchor="middle">Radio gateway</text></g>
+<g fill="#efe8da"><text x="612" y="312">Sensor node, no battery</text><text x="612" y="372">Electrodes read soil voltage</text></g>
+</svg></div>
+</section>
+<section id="soil" class="dark"><div class="in">
+<div class="nums"><div><b>21+</b>sensors under test</div><div><b>1M+</b>data points</div><div><b>8+</b>weeks of recordings</div><div><b>3</b>soil types</div></div>
+<div class="two"><h2>My part: making the voltage mean something</h2>
+<div class="facts">
+<div><h3>Calibration</h3><p>The sensor gives a voltage, but a farmer needs water content. I fit the models between the two against commercial reference sensors, correcting for temperature and soil salinity.</p></div>
+<div><h3>Choosing the simpler model</h3><p>I tuned XGBoost, Random Forest and Gradient Boosting, then compared them with polynomial regression. The final calibrations rely mostly on the polynomials.</p></div>
+<div><h3>Testing and training</h3><p>I ran automated experiments and unit tests on drift, temperature and noise, and trained three undergraduate researchers on the protocol.</p><p class="stack">Python, scikit-learn, AWS S3</p></div>
+</div></div></div></section>
+
+<style>
+#diwan{background:var(--burgundy)}
+.bars{display:grid;gap:26px}
+.bars h3{font:600 17px Figtree,sans-serif;margin-bottom:8px}
+.bar{display:flex;align-items:center;margin-top:6px;background:#26040c}
+.bar span{display:block;width:var(--p);padding:10px 14px;background:#a88f86;color:var(--ink);font-weight:600;white-space:nowrap}
+.bar.new span{background:var(--lime)}
+</style>
+<section id="diwan" class="dark"><div class="in"><div class="two">
+<div><h2>Diwan catches the lines an AI breaks</h2>
+<p style="margin-top:22px">I write Arabic poetry. When I asked language models to revise a line, they could improve the wording and quietly break the meter. Diwan scans a line, names which of the 16 classical meters it’s in, and passes or fails it.</p>
+<p style="margin-top:14px">It starts with rules: 881 valid patterns, matched by edit distance. With full vowel marks that’s enough. But everyday Arabic leaves the vowels out, so I added a model that combines the rule scores with letter patterns.</p>
+<p style="margin-top:14px">I designed the system and how it’s evaluated. Claude Code wrote the implementation.</p>
+<p class="stack">Python, scikit-learn, NLP</p></div>
+<div class="bars">
+<div><h3>Accuracy with no vowel marks</h3><div class="bar" style="--p:49.1%"><span>Rules 49.1%</span></div><div class="bar new" style="--p:76%"><span>Rules and model 76.0%</span></div></div>
+<div><h3>Accuracy on the full 161,000-verse benchmark</h3><div class="bar" style="--p:67.3%"><span>Rules 67.3%</span></div><div class="bar new" style="--p:83.6%"><span>Rules and model 83.6%</span></div></div>
+<div><h3>Accuracy with vowel marks, 35,900 verses</h3><div class="bar" style="--p:95.2%"><span>Rules 95.2%</span></div></div>
+<p>When the checker calls a benchmark verse an exact match, it’s right <strong>97.4%</strong> of the time.</p>
+</div></div></div></section>
+
+<style>
+#more{background:var(--paper)}
+.list{margin-top:clamp(28px,4vw,52px)}
+.list article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px clamp(28px,6vw,88px);padding:26px 0;border-top:1px solid #24140f40}
+.list h3{color:var(--burgundy)}
+@media(max-width:800px){.list article{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="more"><div class="in"><h2>More things I’ve made and run</h2><div class="list">
+<article><h3>Basira, a reading assistant</h3><div><p>Reads printed text aloud in English and Arabic for people with low vision, and summarizes it. I used to volunteer with Be My Eyes, where help depended on someone being free. This was my answer to that. Built with Claude Code; not deployed yet.</p><p class="stack">Multimodal AI, Web Speech API, WCAG-aligned interface</p></div></article>
+<article><h3>Smart Load, a warehouse concept</h3><div><p>Co-designed for Zebra’s intern innovation tournament. It pairs a head-mounted display with trailer-load analytics and RFID, to guide packers hands-free and catch wrong items before they ship.</p></div></article>
+<article><h3>Commons, a campus hub</h3><div><p>A web app that brings campus life into one place, made for the Stellic Pathfinders Challenge.</p><p class="stack">Next.js, React, Tailwind CSS, SQLite</p></div></article>
+<article><h3>Al-Bayan, editor-in-chief</h3><div><p>I lead a student publication at Northwestern.</p></div></article>
+<article><h3>Yaqeen Hijabs, co-founder</h3><div><p>A small modest fashion boutique I run with a partner, from inventory to customer orders.</p></div></article>
+</div></div></section>
+
+<style>
+#skills{background:linear-gradient(#1c0f0bd9,#1c0f0bd9),url(satin-chocolate.jpg) center/cover var(--choc)}
+#skills .three{margin-top:36px}
+footer{background:linear-gradient(90deg,#1a1e05e6,#1a1e0566),url(satin-olive.jpg) center/cover var(--olive)}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 26px}
+.links a,.links button{font:600 17px Figtree,sans-serif;min-height:48px;padding:11px 22px;border:1px solid var(--ivory);border-radius:2px;background:var(--ivory);color:var(--olive);text-decoration:none;cursor:pointer}
+.links button{background:#1a1e0599;color:var(--ivory)}
+.mail{font:500 clamp(18px,3.4vw,36px)/1.2 "Bodoni Moda",serif;overflow-wrap:anywhere;margin-top:22px;max-width:none}
+</style>
+<section id="skills" class="dark"><div class="in"><h2>What I work with</h2><div class="three">
+<div><h3>Machine learning</h3><p>Python, scikit-learn, XGBoost, pandas, NumPy, SciPy, natural language processing, RAG, Ollama, Vertex AI</p></div>
+<div><h3>Software and data</h3><p>TypeScript, JavaScript, SQL, Next.js, React, FastAPI, PostgreSQL, SQLAlchemy, REST APIs, AWS S3, Google Cloud, Git, Linux</p></div>
+<div><h3>Hardware</h3><p>C, C++, embedded systems, ESP32, Arduino, Raspberry Pi, KiCad, circuit design</p></div>
+</div><p class="note" style="margin-top:36px">B.S. Computer Engineering, minor in Machine Learning and Data Science, Northwestern University. Coursework includes Machine Learning, Natural Language Processing, Agentic AI, Probabilistic Systems, Computer Systems and Computer Architecture.</p></div></section>
+
+<footer id="contact" class="dark"><div class="in"><h2>Let’s talk about the hard parts</h2>
+<p style="margin-top:18px">My research code is in the lab’s private repository, but I’m glad to walk you through how any of this works.</p>
+<p class="mail" id="mail">thekraalkadee2027@u.northwestern.edu</p>
+<div class="links"><button id="copy">Copy email</button><a href="https://www.linkedin.com/in/thekraalkadee">LinkedIn</a></div>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// l = long, s = short, h = highlighted, x = missing
+const A=[['qi','s'],['fā','l'],['nab','l']],B=[['ki','s'],['min','l'],['dhik','l h'],['rā','l h']],D=[['wa','s'],['man','l'],['zi','s'],['lī','l']];
+const W=[
+ {ar:'حَبيبٍ',f:[['ḥa','s'],['bī','l'],['bin','l']],v:'Passes. This is the original line, in the ṭawīl meter.'},
+ {ar:'صَديقٍ',f:[['ṣa','s'],['dī','l'],['qin','l']],v:'Passes. New meaning, same rhythm.'},
+ {ar:'بَيتٍ',f:[['missing','s x'],['bay','l'],['tin','l']],v:'Fails. It reads fine, but it’s one light syllable short.'}];
+const show=i=>{
+ const w=W[i];
+ $('line').innerHTML=`قِفا نَبكِ مِن <b>ذِكرى</b> ${w.ar} ومَنزِلِ`;
+ $('feet').innerHTML=[A,B,w.f,D].map(f=>`<div class="foot" style="--n:${f.reduce((a,s)=>a+(s[1][0]=='l'?2:1.2),0)}">${f.map(([t,c])=>`<div class="syl ${c.includes('x')?'gone':c.includes('h')?'hit':c}" style="--w:${c[0]=='l'?2:1.2}">${c.includes('x')?'?':t}</div>`).join('')}</div>`).join('');
+ $('verdict').textContent=w.v;
+ W.forEach((_,k)=>$('w'+k).setAttribute('aria-pressed',k==i));
+};
+W.forEach((_,k)=>$('w'+k).addEventListener('click',()=>show(k)));
+show(0);
+let c='';for(let x=30;x<1400;x+=46)if((x<500||x>1090)){const y=258-(x%3)*2;c+=`<path d="M${x} ${y}v-34M${x} ${y-12}q-14 -4 -16 -20M${x} ${y-18}q14 -4 16 -20"/>`}
+$('crop').innerHTML=c;
+$('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText($('mail').textContent);$('copy').textContent='Copied'}
+ catch{getSelection().selectAllChildren($('mail'));$('copy').textContent='Selected, press Ctrl+C'}
+ setTimeout(()=>$('copy').textContent='Copy email',2500)});
+}
+</script>
+</body>
+</html>
